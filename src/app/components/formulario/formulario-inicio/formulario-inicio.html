@@ -1,0 +1,52 @@
+<div class="contenedor">
+    <div class="form-container">
+    <h3>Agregar Producto</h3>
+
+    <label>Nombre del Producto:</label>
+    <input type="text" [(ngModel)]="nombre" />
+
+    <label>Cantidad:</label>
+    <input type="number" [(ngModel)]="cantidad" />
+
+    <label>Precio:</label>
+    <input type="number" [(ngModel)]="precio" />
+
+    <button (click)="agregar()" class="btn-agregar">Agregar</button>
+    </div>
+
+    <div class="tabla-container">
+    <h2>Gestión de Inventario</h2>
+    <h4>Lista de Productos</h4>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Nombre del Producto</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let p of productos">
+          <ng-container *ngIf="editandoId !== p.id; else editMode">
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.cantidad }}</td>
+            <td>${{ p.precio }}.00</td>
+            <td>
+                <button class="btn-editar" (click)="editar(p)">Editar</button>
+                <button class="btn-eliminar" (click)="eliminar(p.id)">Eliminar</button>
+            </td>
+            </ng-container>
+
+            <ng-template #editMode>
+            <td><input [(ngModel)]="editNombre" /></td>
+            <td><input type="number" [(ngModel)]="editCantidad" /></td>
+            <td><input type="number" [(ngModel)]="editPrecio" /></td>
+            <td><button (click)="guardar()">Guardar</button></td>
+            </ng-template>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+</div>
